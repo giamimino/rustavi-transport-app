@@ -6,6 +6,7 @@
     "orientation": "portrait",
     "scheme": "rustavitransportapp",
     "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
     "platforms": [
       "web",
       "ios",
@@ -20,7 +21,7 @@
         "backgroundColor": "#2E2E2E"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.gia22.portfolioapp"
+      "package": "com.gia22.rustavitransportapp"
     },
     "web": {
       "output": "static",
@@ -33,13 +34,12 @@
         {
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
-          "resizeMode": "contain",
           "backgroundColor": "#2E2E2E"
         }
       ],
       "expo-status-bar",
       "expo-web-browser",
-      "@react-native-vector-icons/ionicons"
+      "@maplibre/maplibre-react-native"
     ],
     "experiments": {
       "typedRoutes": true,
