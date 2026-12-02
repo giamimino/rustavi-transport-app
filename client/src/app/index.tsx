@@ -14,6 +14,9 @@ export default function Index() {
       <Button onPress={() => router.push('/account/settings')}>
         <Text>Settigns</Text>
       </Button>
+      <Button onPress={() => router.push('/map')}>
+        <Text>Map</Text>
+      </Button>
       <Button onPress={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
         <Text>Toggle Theme</Text>
       </Button>
