@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here.
 
+## [v0.3.0] - 2026-12-04
+
+### Added
+- Added Rustavi–Tbilisi map rendering.
+- Added application header and layout structure.
+- Added Home screen with map rendering.
+- Added bus stop markers to the Stops screen.
+- Integrated React Native Reanimated.
+
+### Improved
+- Optimized map rendering performance.
+- Improved map loading by using local map tiles and fonts instead of remote resources.
+
 ## [v0.2.0] - 2026-11-19
 
 ### Added
