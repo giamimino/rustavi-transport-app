@@ -1,9 +1,15 @@
+import { clsx } from 'clsx';
 import React, { PropsWithChildren } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const Screen = ({ children }: PropsWithChildren) => {
+const Screen = ({
+  children,
+  className,
+}: PropsWithChildren & { className?: string }) => {
   return (
-    <SafeAreaView className="flex-1 bg-background">{children}</SafeAreaView>
+    <SafeAreaView className={clsx('flex-1 bg-background', className)}>
+      {children}
+    </SafeAreaView>
   );
 };
 

@@ -1,11 +1,9 @@
 import { Pressable, View } from 'react-native';
 import { Text } from '../ui/text';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import Screen from './Screen';
 import { Href, usePathname, useRouter } from 'expo-router';
 import React from 'react';
-import clsx from 'clsx';
-import { Button } from '../ui/button';
+import { clsx } from 'clsx';
 
 type TabItemProps = {
   icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
@@ -18,7 +16,7 @@ type TabItemProps = {
 const pages: (TabItemProps & { id: string })[] = [
   { path: '/', label: 'Home', id: 'home', icon: 'home', subRoute: null },
   {
-    path: '/schedules/schedules',
+    path: '/stops',
     label: 'Stops',
     id: 'stops',
     icon: 'bus-stop',

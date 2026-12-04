@@ -1,22 +1,12 @@
-import { Button } from '@/components/ui/button';
-import { Text } from '@/components/ui/text';
-import { useTheme } from '@/providers/ThemeProvider';
-import { router } from 'expo-router';
+import RenderMap from '@/components/renderMap';
 import { View } from 'react-native';
 
 export default function Index() {
-  const { setTheme, theme } = useTheme();
   return (
-    <View className="flex-1 items-center justify-center bg-background">
-      <Text className="text-xl font-bold text-blue-500">
-        Welcome to Nativewind!
-      </Text>
-      <Button onPress={() => router.push('/account/settings')}>
-        <Text>Settigns</Text>
-      </Button>
-      <Button onPress={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
-        <Text>Toggle Theme</Text>
-      </Button>
+    <View className="w-full h-full">
+      <View className="absolute top-0 right-0 w-full h-full -z-1">
+        <RenderMap />
+      </View>
     </View>
   );
 }
