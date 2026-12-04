@@ -3,6 +3,7 @@ const { withNativeWind } = require('nativewind/metro');
  
 const config = getDefaultConfig(__dirname)
 
-config.resolver.assetExts.push("pmtiles", "mbtiles")
+config.resolver.assetExts.push("pmtiles")
+config.resolver.assetExts.push("pbf")
  
 module.exports = withNativeWind(config, { input: './global.css', inlineRem: 16 });
