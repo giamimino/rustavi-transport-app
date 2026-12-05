@@ -36,13 +36,13 @@ jobs:
         run: npm ci
 
       - name: Lint
-        run: npm run lint:client:check
+        run: npm run client:lint:check
 
       - name: Typecheck
-        run: npm run typecheck:client
+        run: npm run client:typecheck
 
       - name: Format check
-        run: npm run format:client:check
+        run: npm run client:format:check
 
       - name: Expo Doctor
         run: npx expo-doctor
@@ -67,10 +67,10 @@ jobs:
         run: npm ci
 
       - name: Lint
-        run: npm run lint:server:check
+        run: npm run server:lint:check
 
       - name: Typecheck
-        run: npm run typecheck:server
+        run: npm run server:typecheck
 
       - name: Format check
-        run: npm run format:server:check
+        run: npm run server:format:check

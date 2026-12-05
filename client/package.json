@@ -59,7 +59,8 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "format:check": "prettier --check 'src/**/*.{ts,tsx,js,jsx}'",
-    "format:fix": "prettier --write 'src/**/*.{ts,tsx,js,jsx}'"
+    "format:fix": "prettier --write 'src/**/*.{ts,tsx,js,jsx}'",
+    "typecheck": "tsc --noEmit"
   },
   "private": true
 }
