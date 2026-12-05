@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "next": "16.4.3",
     "prettier": "^3.9.10",
     "react": "19.3.0",
