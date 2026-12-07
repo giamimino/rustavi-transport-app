@@ -74,3 +74,6 @@ jobs:
 
       - name: Format check
         run: npm run server:format:check
+
+      - name: Vitest
+        run: npm run server:test
