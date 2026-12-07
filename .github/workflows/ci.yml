@@ -1,7 +1,8 @@
+
 name: CI
 
 on:
-  pull_request: 
+  pull_request:
     branches: [main]
   push:
     branches: [main]
@@ -14,11 +15,45 @@ on:
 
 concurrency:
   cancel-in-progress: true
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
 
 jobs:
+  changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+
+    outputs:
+      client: ${{ steps.filter.outputs.client }}
+      server: ${{ steps.filter.outputs.server }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Filter changed paths
+        uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            client:
+              - "client/src/**"
+              - "package.json"
+              - "package-lock.json"
+              - ".github/workflows/**"
+
+            server:
+              - "server/src/**"
+              - "package.json"
+              - "package-lock.json"
+              - ".github/workflows/**"
+
   client:
     name: Client Checks
+    needs: changes
+    if: needs.changes.outputs.client == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -50,6 +85,8 @@ jobs:
 
   server:
     name: Server Checks
+    needs: changes
+    if: needs.changes.outputs.server == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
