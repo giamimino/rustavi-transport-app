@@ -43,3 +43,5 @@ example
 /ios
 /android
 node_modules
+
+.vitest/
