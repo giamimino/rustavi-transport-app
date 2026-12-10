@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here.
 
+## [v0.4.0] - 2026-12-12
+
+### Fixes
+
+- Fix CI pipline for the server and  client execution.
+- Correct CI workflow commands.
+- Fix root workspace scripts.
+
+### Server Changes
+
+#### Development Enviroment
+
+- Set up Vitest for testing.
+- integrate Zod for schema validation.
+- Connect the database to the server.
+- Etabilish the RTA API architecture.
+
 ## [v0.3.0] - 2026-12-04
 
 ### Added
