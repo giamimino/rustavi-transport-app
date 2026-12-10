@@ -17,28 +17,40 @@
   "license": "SEE LICENSE IN LICENSE",
   "author": "gia miminoshvili",
   "scripts": {
-    "client:start": "npm run start -w rustavi-transport-app",
-    "client:android": "npm run android -w rustavi-transport-app",
-    "client:ios": "npm run ios -w rustavi-transport-app",
-    "client:web": "npm run web -w rustavi-transport-app",
-    
+    "run:app:server-dev": "concurrently \"npm run server:run:dev\" \"npm run app:start\"",
+    "run:app:server-start": "concurrently \"npm run server:run:start\" \"npm run app:start\"",
+
+    "app:start": "npm run start -w rustavi-transport-app",
+    "app:run:android": "npm run android -w rustavi-transport-app",
+    "app:run:ios": "npm run ios -w rustavi-transport-app",
+
+    "server:run:dev": "npm run dev -w rustavi-transport-server",
+    "server:run:start": "npm run start -w rustavi-transport-server",
+    "server:run:build": "npm run build -w rustavi-transport-server",
+
     "lint:check": "concurrently \"npm run client:lint:check\" \"npm run server:lint:check\"",
     "lint:fix": "concurrently \"npm run client:lint:fix\" \"npm run server:lint:fix\"",
-    "client:lint:check": "npm run lint -w rustavi-transport-app",
-    "client:lint:fix": "npm run lint -w rustavi-transport-app -- --fix",
-    "server:lint:check": "npm run lint -w rustavi-transport-server",
-    "server:lint:fix": "npm run lint -w rustavi-transport-server -- --fix",
     
     "format:fix": "concurrently \"npm run client:format:fix\" \"npm run server:format:fix\"",
     "format:check": "concurrently \"npm run client:format:check\" \"npm run server:format:check\"",
+    
+    "typecheck": "concurrently \"npm run client:typecheck\" \"npm run server:typecheck\"",
+
+    "client:lint:check": "npm run lint -w rustavi-transport-app",
+    "client:lint:fix": "npm run lint -w rustavi-transport-app -- --fix",
     "client:format:check": "npm run format:check -w rustavi-transport-app",
     "client:format:fix": "npm run format:fix -w rustavi-transport-app",
+    "client:typecheck": "npm run typecheck -w rustavi-transport-app",
+    
+    "server:typecheck": "npm run typecheck -w rustavi-transport-server",
+    "server:lint:check": "npm run lint -w rustavi-transport-server",
+    "server:lint:fix": "npm run lint -w rustavi-transport-server -- --fix",
     "server:format:check": "npm run format:check -w rustavi-transport-server",
     "server:format:fix": "npm run format:fix -w rustavi-transport-server",
+    "server:test": "npm run test -w rustavi-transport-server",
+    "server:test:watch": "npm run test:watch -w rustavi-transport-server",
 
-    "typecheck": "concurrently \"npm run client:typecheck\" \"npm run server:typecheck\"",
-    "client:typecheck": "npm run typecheck -w rustavi-transport-app",
-    "server:typecheck": "npm run typecheck -w rustavi-transport-server"
+    "prepare": "husky"
   },
   "lint-staged": {
     "client/src/**/*.{js,jsx,ts,tsx}": [
