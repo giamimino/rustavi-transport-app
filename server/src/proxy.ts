@@ -18,9 +18,9 @@ export async function proxy(req: NextRequest) {
         },
       },
 
-      { status: 401, headers: { 'WWW-Authenticate': 'Bearer'} },
+      { status: 401, headers: { "WWW-Authenticate": "Bearer" } },
     );
   }
 
-  return NextResponse.next()
+  return NextResponse.next();
 }

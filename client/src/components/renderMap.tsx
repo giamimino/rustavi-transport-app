@@ -40,7 +40,7 @@ export default function RenderMap({ hasStops }: ComponentProps) {
             })),
           }
         : null,
-    [stops],
+    [stops, hasStops],
   );
 
   useEffect(() => {

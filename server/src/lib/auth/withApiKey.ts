@@ -1,21 +1,21 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { extractBearerToken, verifyApiKey } from './ApiKeys';
+import { NextRequest, NextResponse } from "next/server";
+import { extractBearerToken, verifyApiKey } from "./ApiKeys";
 
 type Handler = (req: NextRequest, ctx: unknown) => Promise<Response> | Response;
 
 export default function withApiKey(handler: Handler): Handler {
   return async (req, ctx) => {
-    const token = extractBearerToken(req.headers.get('authorization'));
+    const token = extractBearerToken(req.headers.get("authorization"));
 
     if (!token || !verifyApiKey(token)) {
       return NextResponse.json(
         {
           success: false,
-          error: { code: 'UNAUTHORIZED', message: 'unauthorized.' },
+          error: { code: "UNAUTHORIZED", message: "unauthorized." },
         },
         {
           status: 401,
-          headers: { 'WWW-Authenticate': 'Bearer' },
+          headers: { "WWW-Authenticate": "Bearer" },
         },
       );
     }
