@@ -1,0 +1,13 @@
+import z from "zod";
+
+export const routeScheduleBlock = z.object({
+  id: z.number(),
+  bus_id: z.string(),
+  from_day: z.string(),
+  to_day: z.string(),
+  service_dates: z.array(z.string()),
+});
+
+export const routeScheduleBlocks = z.array(routeScheduleBlock);
+
+export type routeScheduleBlockType = z.infer<typeof routeScheduleBlock>;
