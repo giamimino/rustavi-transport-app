@@ -1,4 +1,6 @@
 import { errorResponse } from "@/lib/api/response";
+import FetchAzryData from "@/services/transport-sync/fetch-azry-data.service";
+import NormalizeTransportData from "@/services/transport-sync/normalize-transport-data.service";
 import { timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
 
@@ -27,7 +29,15 @@ export async function GET(req: Request) {
       return errorResponse("UNAUTHORIZED", "Unauthorized.", 401);
     }
 
-    return NextResponse.json({ ok: true }, { status: 200 });
+    const AzRyTransportData = await FetchAzryData();
+
+    const NormalizedTransportData = NormalizeTransportData({
+      schedules: AzRyTransportData.schedules,
+      stops: AzRyTransportData.stops,
+      buses: AzRyTransportData.buses,
+    });
+
+    return NextResponse.json({ ok: true, NormalizedTransportData }, { status: 200 });
   } catch (err) {
     console.error(err);
     return NextResponse.json({ ok: false, message: "" }, { status: 500 });
