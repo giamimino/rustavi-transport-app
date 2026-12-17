@@ -8,6 +8,10 @@ export const routeScheduleBlock = z.object({
   service_dates: z.array(z.string()),
 });
 
+export const partialRouteScheduleBlockSchema = routeScheduleBlock.omit({ id: true })
+
+export const partialRouteScheduleBlocksSchema = z.array(partialRouteScheduleBlockSchema)
+
 export const routeScheduleBlocks = z.array(routeScheduleBlock);
 
 export type routeScheduleBlockType = z.infer<typeof routeScheduleBlock>;

@@ -6,7 +6,7 @@ export const stopSchema = z.object({
   name: z.string(),
   lat: z.number(),
   lon: z.number(),
-  vehiclemode: z.string(),
+  vehicleMode: z.string(),
 });
 
 export const stopsSchema = z.array(stopSchema);
