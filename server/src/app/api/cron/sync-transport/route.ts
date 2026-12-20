@@ -54,13 +54,3 @@ export async function GET(req: Request) {
     return NextResponse.json({ ok: false, message: "" }, { status: 500 });
   }
 }
-
-const d = {
-  name: "NeonDbError",
-  severity: "ERROR",
-  code: "42601",
-  position: "31",
-  file: "scan.l",
-  line: "1236",
-  routine: "scanner_yyerror",
-};

@@ -66,7 +66,7 @@ export default async function FetchAzryData() {
 
   if (failedSchedules.length > 0) {
     throw new Error(
-      `${failedSchedules.length}/${ScheduleRequests.length} schedule requests failed`
+      `${failedSchedules.length}/${ScheduleRequests.length} schedule requests failed`,
     );
   }
 

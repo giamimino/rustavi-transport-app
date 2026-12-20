@@ -1,6 +1,5 @@
 import { busType } from "@/schemas/buses.schema";
 import {
-  partialRouteScheduleBlocksSchema,
   routeScheduleBlocks,
   routeScheduleBlockType,
 } from "@/schemas/routeScheduleBlock.schema";
@@ -94,6 +93,9 @@ export default function NormalizeTransportData({
   return {
     buses: normalizedBusesData,
     stops: normalizedStopsData,
-    schedules: { scheduleStops: ScheduleStopTimes, scheduleBlocks: RouteScheduleBlocks },
+    schedules: {
+      scheduleStops: ScheduleStopTimes,
+      scheduleBlocks: RouteScheduleBlocks,
+    },
   };
 }
