@@ -92,8 +92,8 @@ export default function NormalizeTransportData({
   const ScheduleStopTimes = verifyScheduleStopTimesData.data;
 
   return {
-    normalizedBusesData,
-    normalizedStopsData,
-    normalizedSchedulesData: { ScheduleStopTimes, RouteScheduleBlocks },
+    buses: normalizedBusesData,
+    stops: normalizedStopsData,
+    schedules: { scheduleStops: ScheduleStopTimes, scheduleBlocks: RouteScheduleBlocks },
   };
 }
