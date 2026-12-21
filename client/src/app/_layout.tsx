@@ -18,7 +18,7 @@ function RootStack() {
     if (isReady) SplashScreen.hideAsync();
   }, [isReady]);
 
-  if (!isReady) return null; // splash stays up, so no flash of the wrong theme
+  if (!isReady) return null;
 
   const backgroundColor = THEME[resolvedTheme].background;
 
