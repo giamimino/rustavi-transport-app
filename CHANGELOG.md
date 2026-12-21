@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here.
 
+## [v0.5.0] - 2026-12-21
+
+### Doc Changes
+
+- Added monorepo and API versioning strategy documentation.
+- Documented the issue assignment and managment workflow.
+
+### Server Changes
+
+- Implemented the RTA database.
+- Added a monthly transport data synchronization cron job.
+
+### Client Changes
+
+- Integrate the mobile client with the rta server API.
+
 ## [v0.4.0] - 2026-12-12
 
 ### Fixes
