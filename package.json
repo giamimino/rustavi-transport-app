@@ -54,7 +54,7 @@
   },
   "lint-staged": {
     "client/src/**/*.{js,jsx,ts,tsx}": [
-      "eslint --config client/eslint.config.js",
+      "eslint --config client/eslint.config.mjs",
       "prettier --write"
     ],
     "server/src/**/*.{js,jsx,ts,tsx}": [

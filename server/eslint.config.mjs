@@ -15,9 +15,21 @@ const eslintConfig = defineConfig([
   ]),
   {
     rules: {
-      "@typescript-eslint/no-explicit-any": "off"
-    }
-  }
+      "@typescript-eslint/no-explicit-any": "off",
+      
+      semi: "off",
+      quotes: "off",
+      indent: "off",
+      "comma-dangle": "off",
+      "comma-spacing": "off",
+      "key-spacing": "off",
+      "object-curly-spacing": "off",
+      "space-before-function-paren": "off",
+      "array-bracket-spacing": "off",
+      "keyword-spacing": "off",
+      "eol-last": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;
