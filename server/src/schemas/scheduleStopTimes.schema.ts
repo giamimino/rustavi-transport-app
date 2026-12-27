@@ -1,8 +1,8 @@
 import z from "zod";
 
 export const scheduleStopTime = z.object({
-  id: z.number(),
-  schedule_block_id: z.number(),
+  id: z.coerce.number().int().positive(),
+  schedule_block_id: z.coerce.number().int().positive(),
   stop_id: z.string(),
   stop_name: z.string(),
   position: z.number(),
