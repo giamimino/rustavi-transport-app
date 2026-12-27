@@ -1,7 +1,7 @@
 import z from "zod";
 
 export const routeScheduleBlock = z.object({
-  id: z.number(),
+  id: z.coerce.number().int().positive(),
   bus_id: z.string(),
   from_day: z.string(),
   to_day: z.string(),
