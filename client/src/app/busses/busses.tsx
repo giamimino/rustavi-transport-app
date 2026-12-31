@@ -14,7 +14,7 @@ export default function Busses() {
 
   async function fetchBuses() {
     const { ok, data } = await api.get<{ ok: boolean; data: any }>(
-      '/test',
+      'stops',
       false,
     );
 
