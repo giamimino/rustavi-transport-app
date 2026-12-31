@@ -1,4 +1,4 @@
-import z from 'zod';
+import { z } from 'zod';
 
 export const routeScheduleBlock = z.object({
   id: z.number(),

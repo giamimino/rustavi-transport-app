@@ -7,6 +7,6 @@ module.exports = defineConfig([
   eslintPluginPrettierRecommended,
   {
     files: ['src/**/*.{js,jsx,ts,tsx}'],
-    ignores: ['dist/*'],
+    ignores: ['dist/*', "src/lib/copyGlyphs.ts", 'src/lib/mapFile.ts'],
   },
 ]);

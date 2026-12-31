@@ -50,7 +50,9 @@
     "server:test": "npm run test -w rustavi-transport-server",
     "server:test:watch": "npm run test:watch -w rustavi-transport-server",
 
-    "prepare": "husky"
+    "prepare": "husky",
+    
+    "client:plah": "npm run plah -w rustavi-transport-app"
   },
   "lint-staged": {
     "client/src/**/*.{js,jsx,ts,tsx}": [

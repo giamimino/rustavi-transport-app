@@ -1,8 +1,8 @@
 const API_URL = process.env.EXPO_PUBLIC_API_URL?.trim();
 const TOKEN = process.env.EXPO_PUBLIC_API_KEY?.trim();
 const VERSION = 1;
-const CACHE_KEY = '@myapp/cache';
-const EXPIERS_IN = 1000 * 60 * 60 * 24 * 12; // 12 days
+// const CACHE_KEY = '@myapp/cache';
+// const EXPIERS_IN = 1000 * 60 * 60 * 24 * 12; // 12 days
 
 function getUrl(endpoint: string) {
   if (!API_URL) {

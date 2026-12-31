@@ -1,10 +1,13 @@
 import '../../global.css';
-import { SplashScreen, Stack } from 'expo-router';
+import {
+  SplashScreen,
+  Stack,
+  ThemeProvider as NavigationThemeProvider,
+} from 'expo-router';
 import { useFonts } from 'expo-font';
 import { AppProviders } from '@/providers/AppProviders';
 import { useTheme } from '@/providers/ThemeProvider';
 import { NAV_THEME, THEME } from '@/lib/theme';
-import { ThemeProvider as NavigationThemeProvider } from 'expo-router/react-navigation';
 import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { Header } from '@/components/layout/header';
