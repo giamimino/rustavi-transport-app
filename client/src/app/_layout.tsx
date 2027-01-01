@@ -1,3 +1,4 @@
+import { registerTransportSyncTask } from '@/tasks/transport-sync.task';
 import '../../global.css';
 import {
   SplashScreen,
@@ -11,6 +12,7 @@ import { NAV_THEME, THEME } from '@/lib/theme';
 import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { Header } from '@/components/layout/header';
+import { syncTransportData } from '@/services/sync-transport.service';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -61,6 +63,21 @@ export default function RootLayout() {
     'Poppins-Thin': require('@/assets/fonts/Poppins/Poppins-Thin.ttf'),
     'Poppins-ThinItalic': require('@/assets/fonts/Poppins/Poppins-ThinItalic.ttf'),
   });
+
+  useEffect(() => {
+    async function initializeTransportSync() {
+      try {
+        await syncTransportData();
+        await registerTransportSyncTask();
+      } catch (error) {
+        console.error('[Transport Initialization]', error);
+
+        await registerTransportSyncTask();
+      }
+    }
+
+    void initializeTransportSync();
+  }, []);
 
   if (!fontsLoaded && !fontError) {
     return null;
