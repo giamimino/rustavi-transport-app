@@ -3,7 +3,7 @@ import { sql } from "@/lib/db";
 import { stopsSchema, stopType } from "@/schemas/stops.schema";
 import { NextResponse } from "next/server";
 
-export async function GET(req: Request) {
+export async function GET() {
   try {
     const res = await sql.query(`SELECT * FROM stops`);
 
