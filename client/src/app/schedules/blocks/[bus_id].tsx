@@ -10,15 +10,33 @@ import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useTheme } from '@/providers/ThemeProvider';
 import { THEME } from '@/lib/theme';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 export default function BusDetails() {
-  const { bus_id } = useLocalSearchParams<{ bus_id: string }>();
+  const { bus_id, shortName } = useLocalSearchParams<{
+    bus_id: string;
+    shortName: string;
+  }>();
   const { onSet } = useNotificationsCtx();
   const { resolvedTheme } = useTheme();
   const [bus, setBus] = useState<any | null>();
   const [route, setRoute] = useState<
     (routeScheduleBlockType & { stops: scheduleStopTimeType[] }) | null
   >(null);
+
+  function switchRoute(input: Record<'from_day' | 'to_day', string>) {
+    const expectedBus = bus.filter(
+      (item: any) =>
+        item.from_day === input.from_day && item.to_day === input.to_day,
+    );
+
+    setRoute(expectedBus[0]);
+  }
 
   useEffect(() => {
     const getData = async () => {
@@ -59,34 +77,68 @@ export default function BusDetails() {
     <Screen>
       <ScrollView>
         <View className="p-2 ">
-          <View className="p-2 border border-border rounded-md bg-card">
-            <Text className="text-foreground">Bus: {bus_id}</Text>
-            {bus?.map((item: any) => (
-              <Text key={item.id} className="text-foreground">
-                {item.from_day}-{item.to_day}
+          <View className="flex-row gap-2 p-2 border border-border rounded-md bg-card items-center">
+            <View className="p-1 border border-border w-20 items-center rounded-md">
+              <Text className="text-foreground text-lg font-poppins-semibold">
+                {shortName}
               </Text>
-            ))}
+            </View>
+            <View>
+              <DropdownMenu>
+                <DropdownMenuTrigger>
+                  <View className="py-2 px-3 border border-border items-center rounded-md">
+                    <Text className="text-foreground">
+                      {route &&
+                        route.from_day &&
+                        route.to_day &&
+                        `${`${route?.from_day.charAt(0)}${route.from_day.slice(1, route.from_day.length).toLowerCase()}`} to ${`${route?.to_day.charAt(0)}${route.to_day.slice(1, route.to_day.length).toLowerCase()}`}`}
+                    </Text>
+                  </View>
+                </DropdownMenuTrigger>
+
+                <DropdownMenuContent className="mt-1">
+                  {bus?.map((item: any) => (
+                    <DropdownMenuLabel
+                      key={item.id}
+                      onPress={() => {
+                        switchRoute({
+                          from_day: item.from_day,
+                          to_day: item.to_day,
+                        });
+                      }}>
+                      <Text>
+                        {item.from_day &&
+                          item.to_day &&
+                          `${`${item.from_day.charAt(0)}${item.from_day.slice(1, item.from_day.length).toLowerCase()}`} to ${`${item?.to_day.charAt(0)}${item.to_day.slice(1, item.to_day.length).toLowerCase()}`}`}
+                      </Text>
+                    </DropdownMenuLabel>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </View>
           </View>
         </View>
         <View className="flex-col gap-2 px-3">
-          {route?.stops.map(item => (
-            <TouchableOpacity key={item.id}>
-              <View className="flex-row px-3 py-3 bg-card/40 border gap-2 border-border items-center rounded-md">
-                <View>
-                  <FontAwesome5
-                    name="map-marker-alt"
-                    size={16}
-                    color={THEME[resolvedTheme].destructive}
-                  />
+          {route &&
+            Array.isArray(route.stops) &&
+            route.stops.map(item => (
+              <TouchableOpacity key={item.id}>
+                <View className="flex-row px-3 py-3 bg-card/40 border gap-2 border-border items-center rounded-md">
+                  <View>
+                    <FontAwesome5
+                      name="map-marker-alt"
+                      size={16}
+                      color={THEME[resolvedTheme].destructive}
+                    />
+                  </View>
+                  <View className="flex-1 min-w-0">
+                    <Text className="text-foreground" numberOfLines={1}>
+                      {item.stop_name}
+                    </Text>
+                  </View>
                 </View>
-                <View className="flex-1 min-w-0">
-                  <Text className="text-foreground" numberOfLines={1}>
-                    {item.stop_name}
-                  </Text>
-                </View>
-              </View>
-            </TouchableOpacity>
-          ))}
+              </TouchableOpacity>
+            ))}
         </View>
       </ScrollView>
     </Screen>

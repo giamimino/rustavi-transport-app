@@ -23,10 +23,9 @@ export default function BusCard({ item }: { item: busType }) {
         onPress={() => {
           router.push({
             pathname: '/schedules/blocks/[bus_id]',
-            params: { bus_id: item.id },
+            params: { bus_id: item.id, shortName: item.shortName },
           });
-        }}
-        >
+        }}>
         <View className="flex-row gap-3 w-full bg-card/40 p-3.5 rounded-md items-center border border-border">
           <MaterialCommunityIcons
             name="bus"
