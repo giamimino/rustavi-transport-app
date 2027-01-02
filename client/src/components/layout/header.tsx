@@ -23,11 +23,11 @@ const pages: (TabItemProps & { id: string })[] = [
     subRoute: null,
   },
   {
-    path: '/schedules/schedules',
+    path: '/schedules',
     label: 'Go',
     id: 'primary',
     icon: 'sign-direction',
-    subRoute: null,
+    subRoute: '/schedules/',
     isPrimary: true,
   },
   {
